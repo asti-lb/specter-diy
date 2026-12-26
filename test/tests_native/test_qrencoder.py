@@ -53,6 +53,10 @@ def _load_qrencoder():
     sys.path.insert(0, LIBS)
     try:
         with mock.patch.dict(sys.modules, {"helpers": _helpers()}):
+            # other native tests put stubs of these in place: load the real ones
+            for name in list(sys.modules):
+                if name.split(".")[0] in ("bcur", "microur"):
+                    del sys.modules[name]
             spec = importlib.util.spec_from_file_location(
                 "qrencoder", os.path.join(ROOT, "src", "qrencoder.py"))
             module = importlib.util.module_from_spec(spec)
