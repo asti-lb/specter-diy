@@ -17,3 +17,4 @@ import sys
 if sys.implementation.name == "micropython":
     from .test_unlock_hosts import *
     from .test_host_recovery import *
+    from .test_qr_density import *
