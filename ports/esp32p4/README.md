@@ -16,12 +16,12 @@ desativada, nenhum eFuse queimado.** Toda gravação é reversível.
 
 Lista do que ainda precisa ser feito:
 
-- [ ] **Desativar o console do MicroPython na porta UART.** Hoje ele existe em
-      todas as versões, inclusive nas publicadas. Quem conectar um cabo com a
-      placa destravada pode interromper o app, executar Python e chegar às
-      chaves na memória. Fica ligado por enquanto porque ajuda a diagnosticar
-      problemas. Quando for desativado, deve continuar disponível só em builds
-      de desenvolvimento.
+- [x] **Desativar o console do MicroPython na porta UART.** O `build.sh package`
+      gera a imagem sem console em nenhuma porta. As versões até a
+      v0.1.0-alpha.12 ainda têm o console: quem conectar um cabo com a placa
+      destravada pode interromper o app, executar Python e chegar às chaves na
+      memória. O build padrão do `build.sh` é de desenvolvimento e continua com
+      ele.
 - [ ] Ativar Secure Boot e flash encryption. Sem eles, quem tem a placa na mão
       pode ler a flash ou gravar outro firmware, com ou sem o console.
 
@@ -392,8 +392,8 @@ Tudo **verificado na placa**.
 `f469-disco/libs/unix/pyb.py`, que faz o mesmo em 117 linhas para o simulador.
 
 O que **não existe** nesta placa vira objeto inerte que avisa uma vez no
-console, em vez de falhar ou fingir em silêncio: `LED` (não há LEDs discretos),
-`USB_VCP` (o REPL vem da ponte CH343, sem USB nativo) e UARTs sem pinos
+console, em vez de falhar ou fingir em silêncio: `LED` (não há LEDs discretos)
+e UARTs sem pinos
 mapeados, como a `"YB"` do ST-Link. `pyb.stub_report()` lista o que foi
 exercitado sem hardware real.
 

@@ -35,6 +35,7 @@ Every item below was tested on the board.
 | OV5647 camera over MIPI-CSI, QR scanning | working, ~11 scans/s |
 | microSD (MBR + FAT32) | working |
 | USB with Specter Desktop / HWI (native USB port) | working |
+| The same over the UART port | working in the packaged builds, but Specter Desktop does not look for the device there yet |
 | Battery level | working, three states |
 | Smartcard keystore, with the [SEC1210 hat](#smartcard-hat-optional) | working |
 | Key backup on NFC cards, with the [M5Stack RFID Unit 2](#nfc-card-reader-optional-experimental) | working, **experimental** |
@@ -46,7 +47,8 @@ Every item below was tested on the board.
 | Hardware random number generator | working |
 | ESP32-C6 radio | held in reset (airgapped by design) |
 | Secure boot / flash encryption / secure wipe | **not implemented** |
-| MicroPython console on the UART port | **still open**, [has to be disabled](./ports/esp32p4/README.md#antes-de-usar-com-fundos-reais) before any use with real funds |
+| MicroPython console on the UART port | off in the packaged builds, open in [development builds](#serial-console-optional). Releases up to v0.1.0-alpha.12 still have it |
+| USB JTAG debugger of the chip | off in the packaged builds once the firmware starts. No eFuse is burnt, so it is back in download mode |
 
 ## What you need
 
@@ -571,6 +573,15 @@ build again.
 | `setup.sh` stops during the ESP-IDF install | Run it again; it resumes where it stopped |
 
 ### Serial console (optional)
+
+Only development builds have it, the ones `build.sh` makes by default. The zips
+of the releases and the web flasher come from `build.sh package`, which leaves
+the console out. To try such a build from source, use `P4_RELEASE=1`:
+
+```bash
+P4_RELEASE=1 ports/esp32p4/tools/build.sh
+P4_RELEASE=1 ports/esp32p4/tools/build.sh flash
+```
 
 For the MicroPython REPL and the on-board hardware tests:
 
