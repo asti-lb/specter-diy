@@ -21,3 +21,5 @@ from .test_card_errors import *
 from .test_fingerprint import *
 from .test_sdcard_present import *
 from .test_esp32p4_usb_ports import *
+from .test_address_search import *
+from .test_entropy import *
